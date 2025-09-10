@@ -11,3 +11,5 @@ torchtext
 torch
 mlflow
 dagshub
+fastapi
+uvicorn

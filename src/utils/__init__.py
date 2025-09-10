@@ -119,7 +119,7 @@ def save_model_and_vocab(model, vocab, model_path='sentiment_model.pth', vocab_p
     print(f"Model saved to {model_path}")
     print(f"Vocabulary saved to {vocab_path}")
 
-def load_vocab(vocab_size, model_path='sentiment_model.pth', vocab_path='vocab.pkl'):
+def load_vocab(vocab_path='vocab.pkl'):
     """Load trained model and vocabulary"""
     # Load vocabulary
     with open(vocab_path, 'rb') as f:
@@ -127,6 +127,14 @@ def load_vocab(vocab_size, model_path='sentiment_model.pth', vocab_path='vocab.p
     
     
     return vocab
+
+def load_model(model_obj, model_path='sentiment_model.pth', device='cpu'):
+    """Load trained model"""
+    model_obj.load_state_dict(torch.load(model_path, map_location=device))
+    model_obj.to(device)
+    model_obj.eval()
+    
+    return model_obj
 
 def predict_sentiment(model, vocab, text, device):
     """Predict sentiment for a single text"""
