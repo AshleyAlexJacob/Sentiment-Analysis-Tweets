@@ -13,3 +13,4 @@ mlflow
 dagshub
 fastapi
 uvicorn
+transformers 
