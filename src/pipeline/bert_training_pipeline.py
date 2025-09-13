@@ -29,7 +29,7 @@ def main():
     _ = mlflow.set_experiment(experiment_name)
     
     # Hyperparameters
-    NUM_EPOCHS = 3  # BERT typically needs fewer epochs
+    NUM_EPOCHS = 50  # BERT typically needs fewer epochs
     BATCH_SIZE = 16  # Smaller batch size for BERT due to memory constraints
     LEARNING_RATE = 2e-5  # Standard BERT fine-tuning learning rate
     MAX_LENGTH = 128  # Maximum sequence length for BERT
